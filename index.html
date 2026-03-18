@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12-Month Operator Transformation Plan</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-2: #f5f5f3;
+    --bg-3: #eeede9;
+    --text: #1a1a18;
+    --text-2: #5a5a56;
+    --text-3: #9a9a94;
+    --border: rgba(0,0,0,0.1);
+    --border-2: rgba(0,0,0,0.18);
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --blue: #378ADD;
+    --blue-light: #E6F1FB;
+    --blue-dark: #0C447C;
+    --amber-light: #FAEEDA;
+    --amber-dark: #633806;
+    --amber: #EF9F27;
+    --red: #E24B4A;
+    --purple-light: #EEEDFE;
+    --purple-dark: #3C3489;
+    --purple: #7F77DD;
+    --teal-light: #E1F5EE;
+    --teal-dark: #085041;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a;
+      --bg-2: #252522;
+      --bg-3: #2e2e2b;
+      --text: #f0efe8;
+      --text-2: #a8a89e;
+      --text-3: #6a6a62;
+      --border: rgba(255,255,255,0.1);
+      --border-2: rgba(255,255,255,0.18);
+      --green-light: #083d2c;
+      --blue-light: #0a2a44;
+      --blue-dark: #85B7EB;
+      --amber-light: #3d2a08;
+      --amber-dark: #FAC775;
+      --purple-light: #1e1b4a;
+      --purple-dark: #AFA9EC;
+      --teal-light: #062218;
+      --teal-dark: #9FE1CB;
+    }
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg-3);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    padding: 2rem 2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 0.5px solid var(--border);
+  }
+  .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .header h1 { font-size: 22px; font-weight: 600; color: var(--text); }
+  .header p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+  .year-badge { background: var(--purple-light); color: var(--purple-dark); border-radius: 20px; font-size: 12px; font-weight: 600; padding: 4px 14px; white-space: nowrap; }
+
+  /* Progress */
+  .progress-wrap { margin-top: 1.25rem; }
+  .progress-labels { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-2); margin-bottom: 6px; }
+  .progress-track { height: 6px; background: var(--bg-2); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; background: var(--green); transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+
+  /* How to use */
+  .how-box {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 0.5px solid var(--border);
+  }
+  .how-box h3 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 1rem; }
+  .how-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .how-step { display: flex; align-items: flex-start; gap: 10px; }
+  .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--bg-2); border: 0.5px solid var(--border-2); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; color: var(--text-2); flex-shrink: 0; margin-top: 1px; }
+  .how-step p { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+  .how-step strong { font-weight: 600; color: var(--text); }
+
+  /* Goals */
+  .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); margin-bottom: 10px; }
+  .goals-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .goal-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; }
+  .goal-card .icon { font-size: 16px; margin-bottom: 6px; }
+  .goal-card p { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+
+  /* Milestones */
+  .milestones { display: flex; gap: 12px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .milestone { flex: 1; min-width: 140px; border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+  .m1 { background: var(--blue-light); }
+  .m2 { background: var(--amber-light); }
+  .m3 { background: #2C2C2A; }
+  .milestone .m-month { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  .milestone .m-outcome { font-size: 14px; font-weight: 600; }
+  .m1 .m-month { color: var(--blue); } .m1 .m-outcome { color: var(--blue-dark); }
+  .m2 .m-month { color: var(--amber); } .m2 .m-outcome { color: var(--amber-dark); }
+  .m3 .m-month { color: #888780; } .m3 .m-outcome { color: #D3D1C7; }
+
+  /* Phase */
+  .phase-section { margin-bottom: 2rem; }
+  .phase-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; padding: 10px 16px; border-radius: var(--radius-md); }
+  .phase-header h2 { font-size: 15px; font-weight: 600; }
+  .phase-header span { font-size: 12px; font-weight: 400; opacity: 0.75; }
+  .phase-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .phase-1 .phase-header { background: var(--blue-light); color: var(--blue-dark); }
+  .phase-1 .phase-dot { background: var(--blue); }
+  .phase-2 .phase-header { background: var(--amber-light); color: var(--amber-dark); }
+  .phase-2 .phase-dot { background: var(--amber); }
+  .phase-3 .phase-header { background: #FCEBEB; color: #791F1F; }
+  .phase-3 .phase-dot { background: var(--red); }
+  .phase-4 .phase-header { background: #2C2C2A; color: #D3D1C7; }
+  .phase-4 .phase-dot { background: #888780; }
+
+  /* Month cards */
+  .months-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .month-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .month-card:hover { border-color: var(--border-2); }
+  .month-card.done-card { border-color: var(--green); }
+  .month-card.done-card::after {
+    content: 'Done';
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px; font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .month-num { font-size: 11px; font-weight: 600; color: var(--text-3); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 3px; }
+  .month-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+
+  .resource-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .resource-tag { font-size: 11px; font-weight: 600; border-radius: 4px; padding: 2px 7px; white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
+  .tag-course { background: var(--teal-light); color: var(--teal-dark); }
+  .tag-book { background: var(--purple-light); color: var(--purple-dark); }
+  .tag-video { background: var(--amber-light); color: var(--amber-dark); }
+  .resource-info { flex: 1; }
+  .resource-text { font-size: 13px; color: var(--text-2); line-height: 1.5; display: block; }
+  .link-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--blue);
+    text-decoration: none;
+    border: 0.5px solid rgba(55,138,221,0.3);
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-top: 4px;
+    transition: background 0.15s;
+    font-family: var(--font);
+  }
+  .link-btn:hover { background: var(--blue-light); }
+
+  .exec-box { margin-top: 12px; padding: 10px 12px; background: var(--bg-2); border-radius: var(--radius-md); border-left: 2px solid var(--border-2); }
+  .exec-label { font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 7px; }
+  .exec-item { font-size: 13px; color: var(--text-2); line-height: 1.5; padding-left: 14px; position: relative; margin-bottom: 4px; }
+  .exec-item::before { content: '–'; position: absolute; left: 0; color: var(--text-3); }
+
+  .check-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 0.5px solid var(--border); }
+  .check-btn {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1.5px solid var(--border-2);
+    background: transparent; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; flex-shrink: 0;
+  }
+  .check-btn:hover { border-color: var(--green); }
+  .check-btn.done { background: var(--green); border-color: var(--green); }
+  .check-btn.done::after {
+    content: '';
+    display: block;
+    width: 6px; height: 4px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+  .check-label { font-size: 13px; color: var(--text-3); cursor: pointer; user-select: none; }
+
+  /* Weekly structure */
+  .week-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .week-item { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 14px; }
+  .week-time { font-size: 22px; font-weight: 600; color: var(--text); }
+  .week-unit { font-size: 11px; color: var(--text-3); font-weight: 400; }
+  .week-desc { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+
+  /* Reality check */
+  .reality-box { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; }
+  .reality-box h3 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .reality-item { font-size: 13px; color: var(--text-2); padding: 8px 0; border-bottom: 0.5px solid var(--border); display: flex; align-items: flex-start; gap: 10px; }
+  .reality-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .reality-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-top: 5px; flex-shrink: 0; }
+
+  /* Reset button */
+  .reset-btn {
+    background: transparent;
+    border: 0.5px solid var(--border-2);
+    border-radius: var(--radius-md);
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--text-3);
+    cursor: pointer;
+    font-family: var(--font);
+    transition: all 0.15s;
+    margin-top: 1.5rem;
+    display: block;
+  }
+  .reset-btn:hover { color: var(--red); border-color: var(--red); }
+
+  @media (max-width: 600px) {
+    .months-grid { grid-template-columns: 1fr; }
+    .goals-row { grid-template-columns: 1fr 1fr; }
+    .week-grid { grid-template-columns: 1fr; }
+    .milestones { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1>12-Month Operator Transformation Plan</h1>
+        <p>From "understanding business vaguely" → thinking like an operator and leader. 1–2 hrs/day.</p>
+      </div>
+      <span class="year-badge">Year 1</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span id="prog-text">0 of 12 months complete</span>
+        <span id="prog-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to use -->
+  <div class="how-box">
+    <h3>How to use this</h3>
+    <div class="how-steps">
+      <div class="how-step"><div class="step-num">1</div><p><strong>Start Month 1.</strong> Click the course and book links. Don't skip ahead.</p></div>
+      <div class="how-step"><div class="step-num">2</div><p><strong>Follow the weekly rhythm</strong> — course, then book, then execution task. Every single day.</p></div>
+      <div class="how-step"><div class="step-num">3</div><p><strong>Do the execution task.</strong> Non-negotiable. Consuming without applying is wasted time.</p></div>
+      <div class="how-step"><div class="step-num">4</div><p><strong>Mark each month complete.</strong> Progress saves automatically in your browser.</p></div>
+    </div>
+  </div>
+
+  <!-- Year goals -->
+  <div class="section-label">Year goal</div>
+  <div class="goals-row">
+    <div class="goal-card"><div class="icon">💬</div><p>Speak confidently in strategy, finance, and growth conversations</p></div>
+    <div class="goal-card"><div class="icon">🔍</div><p>Break down any business — how it makes money, scales, and fails</p></div>
+    <div class="goal-card"><div class="icon">👕</div><p>Apply thinking to your clothing brand and biker platform</p></div>
+    <div class="goal-card"><div class="icon">🎯</div><p>Negotiate, prioritize, and think in outcomes — not tasks</p></div>
+  </div>
+
+  <!-- Milestones -->
+  <div class="section-label">Milestones</div>
+  <div class="milestones">
+    <div class="milestone m1"><div class="m-month">Month 3</div><div class="m-outcome">You sound different</div></div>
+    <div class="milestone m2"><div class="m-month">Month 6</div><div class="m-outcome">You think differently</div></div>
+    <div class="milestone m3"><div class="m-month">Month 12</div><div class="m-outcome">You operate differently</div></div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-section phase-1">
+    <div class="phase-header"><div class="phase-dot"></div><h2>Phase 1 — Foundation</h2><span>Month 1–3 · Stop being confused. Learn the language.</span></div>
+    <div class="months-grid">
+
+      <div class="month-card" id="mc-m1">
+        <div class="month-num">Month 1</div>
+        <div class="month-title">Business Basics</div>
+        <div class="resource-row"><span class="resource-tag tag-course">Course</span><div class="resource-info"><span class="resource-text">Business Foundations Specialization</span><a class="link-btn" href="https://www.coursera.org/specializations/wharton-business-foundations" target="_blank">Open on Coursera ↗</a></div></div>
+        <div class="resource-row"><span class="resource-tag tag-book">Book</span><div class="resource-info"><span class="resource-text">The Personal MBA</span><a class="link-btn" href="https://www.amazon.com/Personal-MBA-Master-Art-Business/dp/1591845572" target="_blank">Find on Amazon ↗</a></div></div>
+        <div class="resource-row"><span class="resource-tag tag-video">Video</span><div class="resource-info"><span class="resource-text">How to Start a Startup — 2–3 lectures/week</span><a class="link-btn" href="https://www.youtube.com/playlist?list=PL5q_lef6zVkaTY_cT1k7qFNF2TidHCe-1" target="_blank">Watch on YouTube ↗</a></div></div>
+        <div class="exec-box">
+          <div class="exec-label">Execution task</div>
+          <div class="exec-item">Break down 3 companies: how they make money</div>
+          <div class="exec-item">Who their customer is, and why they win</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m1" onclick="toggleMonth('m1')"></button><label class="check-label" onclick="toggleMonth('m1')">Mark complete</label></div>
+      </div>
+
+      <div class="month-card" id="mc-m2">
+        <div class="month-num">Month 2</div>
+        <div class="month-title">Financial Literacy</div>
+        <div class="resource-row"><span class="resource-tag tag-course">Course</span><div class="resource-info"><span class="resource-text">Finance for Non-Finance Professionals</span><a class="link-btn" href="https://www.coursera.org/learn/finance-for-non-finance-managers" target="_blank">Open on Coursera ↗</a></div></div>
+        <div class="resource-row"><span class="resource-tag tag-book">Book</span><div class="resource-info"><span class="resource-text">Financial Intelligence</span><a class="link-btn" href="https://www.amazon.com/Financial-Intelligence-Revised-Managers-Knowing/dp/1422144119" target="_blank">Find on Amazon ↗</a></div></div>
+        <div class="exec-box">
+          <div class="exec-label">Execution task</div>
+          <div class="exec-item">Pick 2 companies → analyze revenue streams</div>
+          <div class="exec-item">Identify key costs and profit drivers</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m2" onclick="toggleMonth('m2')"></button><label class="check-label" onclick="toggleMonth('m2')">Mark complete</label></div>
+      </div>
+
+      <div class="month-card" id="mc-m3">
+        <div class="month-num">Month 3</div>
+        <div class="month-title">Marketing Fundamentals</div>
+        <div class="resource-row"><span class="resource-tag tag-course">Course</span><div class="resource-info"><span class="resource-text">Digital Marketing Specialization</span><a class="link-btn" href="https://www.coursera.org/specializations/digital-marketing" target="_blank">Open on Coursera ↗</a></div></div>
+        <div class="resource-row"><span class="resource-tag tag-book">Book</span><div class="resource-info"><span class="resource-text">This Is Marketing — Seth Godin</span><a class="link-btn" href="https://www.amazon.com/This-Marketing-Cant-Until-Learn/dp/0525540830" target="_blank">Find on Amazon ↗</a></div></div>
+        <div class="exec-box">
+          <div class="exec-label">Execution task</div>
+          <div class="exec-item">Build a basic marketing funnel for clothing brand</div>
+          <div class="exec-item">Define your target audience clearly</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m3" onclick="toggleMonth('m3')"></button><label class="check-label" onclick="toggleMonth('m3')">Mark complete</label></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-section phase-2">
+    <div class="phase-header"><div class="phase-dot"></div><h2>Phase 2 — Core Business Thinking</h2><span>Month 4–6 · Think better than average professionals</span></div>
+    <div class="months-grid">
+
+      <div class="month-card" id="mc-m4">
+        <div class="month-num">Month 4</div>
+        <div class="month-title">Strategy</div>
+        <div class="resource-row"><span class="resource-tag tag-course">Course</span><div class="resource-info"><span class="resource-text">Business Strategy</span><a class="link-btn" href="https://www.coursera.org/learn/uva-darden-foundations-business-strategy" target="_blank">Open on Coursera ↗</a></div></div>
+        <div class="resource-row"><span class="resource-tag tag-book">Book</span><div class="resource-info"><span class="resource-text">Good Strategy Bad Strategy</span><a class="link-btn" href="https://www.amazon.com/Good-Strategy-Bad-Difference-Matters/dp/0307886239" target="_blank">Find on Amazon ↗</a></div></div>
+        <div class="exec-box">
+          <div class="exec-label">Execution task</div>
+          <div class="exec-item">Write a 1-page strategy doc</div>
+          <div class="exec-item">Target market, differentiation, why you'll win</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m4" onclick="toggleMonth('m4')"></button><label class="check-label" onclick="toggleMonth('m4')">Mark complete</label></div>
+      </div>
+
+      <div class="month-card" id="mc-m5">
+        <div class="month-num">Month 5</div>
+        <div class="month-title">Operations & Execution</div>
+        <div class="resource-row"><span class="resource-tag tag-book">Book</span><div class="resource-info"><span class="resource-text">The Lean Startup</span><a class="link-btn" href="https://www.amazon.com/Lean-Startup-Entrepreneurs-Continuous-Innovation/dp/0307887898" target="_blank">Find on Amazon ↗</a></div></div>
+        <div class="resource-row"><span class="resource-tag tag-video">Video</span><div class="resource-info"><span class="resource-text">Continue How to Start a Startup</span><a class="link-btn" href="https://www.youtube.com/playlist?list=PL5q_lef6zVkaTY_cT1k7qFNF2TidHCe-1" target="_blank">Watch on YouTube ↗</a></div></div>
+        <div class="exec-box">
+          <div class="exec-label">Execution task</div>
+          <div class="exec-item">Launch 1 real test — Instagram page, landing page, or community idea</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m5" onclick="toggleMonth('m5')"></button><label class="check-label" onclick="toggleMonth('m5')">Mark complete</label></div>
+      </div>
+
+      <div class="month-card" id="mc-m6">
+        <div class="month-num">Month 6</div>
+        <div class="month-title">Product Thinking</div>
+        <div class="resource-row"><span class="resource-tag tag-book">Book</span><div class="resource-info"><span class="resource-text">Inspired — Marty Cagan</span><a class="link-btn" href="https://www.amazon.com/INSPIRED-Create-Tech-Products-Customers/dp/1119387507" target="_blank">Find on Amazon ↗</a></div></div>
+        <div class="exec-box">
+          <div class="exec-label">Execution task</div>
+          <div class="exec-item">Define MVP for biker platform</div>
+          <div class="exec-item">Map features vs must-haves</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m6" onclick="toggleMonth('m6')"></button><label class="check-label" onclick="toggleMonth('m6')">Mark complete</label></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-section phase-3">
+    <div class="phase-header"><div class="phase-dot"></div><h2>Phase 3 — Advanced Thinking</h2><span>Month 7–9 · Think like someone who runs things</span></div>
+    <div class="months-grid">
+
+      <div class="month-card" id="mc-m7">
+        <div class="month-num">Month 7</div>
+        <div class="month-title">Growth & Scaling</div>
+        <div class="resource-row"><span class="resource-tag tag-book">Book</span><div class="resource-info"><span class="resource-text">Traction — Gabriel Weinberg</span><a class="link-btn" href="https://www.amazon.com/Traction-Startup-Achieve-Explosive-Customer/dp/1591848369" target="_blank">Find on Amazon ↗</a></div></div>
+        <div class="exec-box">
+          <div class="exec-label">Execution task</div>
+          <div class="exec-item">Test 2 growth channels: Content + Community</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m7" onclick="toggleMonth('m7')"></button><label class="check-label" onclick="toggleMonth('m7')">Mark complete</label></div>
+      </div>
+
+      <div class="month-card" id="mc-m8">
+        <div class="month-num">Month 8</div>
+        <div class="month-title">Decision Making</div>
+        <div class="resource-row"><span class="resource-tag tag-book">Book</span><div class="resource-info"><span class="resource-text">Thinking in Bets — Annie Duke</span><a class="link-btn" href="https://www.amazon.com/Thinking-Bets-Making-Smarter-Decisions/dp/0735216371" target="_blank">Find on Amazon ↗</a></div></div>
+        <div class="exec-box">
+          <div class="exec-label">Execution task</div>
+          <div class="exec-item">Start a decision journal — track your thinking</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m8" onclick="toggleMonth('m8')"></button><label class="check-label" onclick="toggleMonth('m8')">Mark complete</label></div>
+      </div>
+
+      <div class="month-card" id="mc-m9">
+        <div class="month-num">Month 9</div>
+        <div class="month-title">Negotiation & Influence</div>
+        <div class="resource-row"><span class="resource-tag tag-course">Course</span><div class="resource-info"><span class="resource-text">Successful Negotiation</span><a class="link-btn" href="https://www.coursera.org/learn/negotiation" target="_blank">Open on Coursera ↗</a></div></div>
+        <div class="resource-row"><span class="resource-tag tag-book">Book</span><div class="resource-info"><span class="resource-text">Never Split the Difference</span><a class="link-btn" href="https://www.amazon.com/Never-Split-Difference-Negotiating-Depended/dp/0062407805" target="_blank">Find on Amazon ↗</a></div></div>
+        <div class="exec-box">
+          <div class="exec-label">Execution task</div>
+          <div class="exec-item">Apply in work conversations, offers, and contracts</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m9" onclick="toggleMonth('m9')"></button><label class="check-label" onclick="toggleMonth('m9')">Mark complete</label></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-section phase-4">
+    <div class="phase-header"><div class="phase-dot"></div><h2>Phase 4 — Operator Level</h2><span>Month 10–12 · Become dangerous (in a good way)</span></div>
+    <div class="months-grid">
+
+      <div class="month-card" id="mc-m10">
+        <div class="month-num">Month 10</div>
+        <div class="month-title">Leadership & Management</div>
+        <div class="resource-row"><span class="resource-tag tag-book">Book</span><div class="resource-info"><span class="resource-text">High Output Management — Andy Grove</span><a class="link-btn" href="https://www.amazon.com/High-Output-Management-Andrew-Grove/dp/0679762884" target="_blank">Find on Amazon ↗</a></div></div>
+        <div class="exec-box">
+          <div class="exec-label">Execution task</div>
+          <div class="exec-item">Improve how you run meetings</div>
+          <div class="exec-item">Improve how you communicate expectations</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m10" onclick="toggleMonth('m10')"></button><label class="check-label" onclick="toggleMonth('m10')">Mark complete</label></div>
+      </div>
+
+      <div class="month-card" id="mc-m11">
+        <div class="month-num">Month 11</div>
+        <div class="month-title">Business Models & Systems</div>
+        <div class="resource-row"><span class="resource-tag tag-book">Book</span><div class="resource-info"><span class="resource-text">Zero to One — Peter Thiel</span><a class="link-btn" href="https://www.amazon.com/Zero-One-Notes-Startups-Future/dp/0804139296" target="_blank">Find on Amazon ↗</a></div></div>
+        <div class="exec-box">
+          <div class="exec-label">Execution task</div>
+          <div class="exec-item">Build a clear business model for your brand</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m11" onclick="toggleMonth('m11')"></button><label class="check-label" onclick="toggleMonth('m11')">Mark complete</label></div>
+      </div>
+
+      <div class="month-card" id="mc-m12">
+        <div class="month-num">Month 12</div>
+        <div class="month-title">Synthesis & Real Build</div>
+        <div class="exec-box">
+          <div class="exec-label">Final execution (non-negotiable)</div>
+          <div class="exec-item">Launch clothing drop OR biker platform beta</div>
+          <div class="exec-item">Create full business plan</div>
+          <div class="exec-item">Write go-to-market strategy</div>
+        </div>
+        <div class="check-row"><button class="check-btn" id="btn-m12" onclick="toggleMonth('m12')"></button><label class="check-label" onclick="toggleMonth('m12')">Mark complete</label></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Weekly structure -->
+  <div style="margin-top:2rem; margin-bottom:1rem;">
+    <div class="section-label">Weekly structure</div>
+    <div class="week-grid">
+      <div class="week-item"><div class="week-time">30–45<span class="week-unit"> min</span></div><div class="week-desc">Course or lecture</div></div>
+      <div class="week-item"><div class="week-time">20<span class="week-unit"> min</span></div><div class="week-desc">Reading the book</div></div>
+      <div class="week-item"><div class="week-time">30–60<span class="week-unit"> min</span></div><div class="week-desc">Execution task</div></div>
+    </div>
+  </div>
+
+  <!-- Reality check -->
+  <div class="reality-box">
+    <h3>Reality check</h3>
+    <div class="reality-item"><div class="reality-dot"></div><span>Most people consume but don't apply — execution is non-negotiable</span></div>
+    <div class="reality-item"><div class="reality-dot"></div><span>They skip execution because it's uncomfortable — do it anyway</span></div>
+    <div class="reality-item"><div class="reality-dot"></div><span>They jump between resources — finish what's on the list first</span></div>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">Reset all progress</button>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'operator-plan-progress';
+  const months = ['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','m12'];
+
+  function loadProgress() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch(e) { return []; }
+  }
+
+  function saveProgress(completed) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(completed)); } catch(e) {}
+  }
+
+  function updateUI(completed) {
+    months.forEach(id => {
+      const btn = document.getElementById('btn-' + id);
+      const card = document.getElementById('mc-' + id);
+      if (!btn || !card) return;
+      if (completed.includes(id)) {
+        btn.classList.add('done');
+        card.classList.add('done-card');
+      } else {
+        btn.classList.remove('done');
+        card.classList.remove('done-card');
+      }
+    });
+    const done = completed.length;
+    const pct = Math.round((done / 12) * 100);
+    document.getElementById('prog-text').textContent = done + ' of 12 months complete';
+    document.getElementById('prog-pct').textContent = pct + '%';
+    document.getElementById('prog-fill').style.width = pct + '%';
+  }
+
+  function toggleMonth(id) {
+    let completed = loadProgress();
+    if (completed.includes(id)) {
+      completed = completed.filter(x => x !== id);
+    } else {
+      completed.push(id);
+    }
+    saveProgress(completed);
+    updateUI(completed);
+  }
+
+  function resetAll() {
+    if (confirm('Reset all progress? This cannot be undone.')) {
+      saveProgress([]);
+      updateUI([]);
+    }
+  }
+
+  updateUI(loadProgress());
+</script>
+</body>
+</html>
